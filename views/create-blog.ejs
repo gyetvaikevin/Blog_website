@@ -1,0 +1,18 @@
+<%- include('partials/header', { title, user }); %>
+<body>
+    
+
+    <h2>Új Blog Bejegyzés</h2>
+    <form action="/blogs" method="POST">
+        <div>
+            <label for="title">Cím:</label>
+            <input type="text" id="title" name="title" required style="width: 100%; padding: 8px; margin: 5px 0 15px;">
+        </div>
+        <div>
+            <label for="content">Tartalom:</label>
+            <textarea id="content" name="content" required style="width: 100%; padding: 8px; margin: 5px 0 15px; height: 200px;"></textarea>
+        </div>
+        <button type="submit" style="padding: 8px 16px; background: #4CAF50; color: white; border: none; border-radius: 4px;">Közzététel</button>
+    </form>
+</body>
+<%- include('partials/footer'); %>

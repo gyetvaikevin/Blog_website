@@ -1,0 +1,14 @@
+<%- include('partials/header', { title, user }); %>
+<body>
+    
+
+    <h2>Bejelentkezés</h2>
+    <form action="/login" method="POST">
+        <div>
+            <label for="username">Felhasználónév:</label>
+            <input type="text" id="username" name="username" required style="width: 100%; padding: 8px; margin: 5px 0 15px;">
+        </div>
+        <button type="submit" style="padding: 8px 16px; background: #4CAF50; color: white; border: none; border-radius: 4px;">Bejelentkezés</button>
+    </form>
+</body>
+<%- include('partials/footer'); %>

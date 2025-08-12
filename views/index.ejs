@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> | Blog Oldal</title>
+    <link rel="stylesheet" href="/styles/styles.css">
+</head>
+<body>
+    <%- include('partials/header', { title, user }); %>
+
+    <!-- Tartalom kezdete -->
+    <% if (user) { %>
+        <div style="margin-bottom: 20px;">
+            <a href="/blogs/create" class="create-btn">Új Blog Létrehozása</a>
+        </div>
+    <% } %>
+
+    <h2>Blog Bejegyzések</h2>
+    <% if (blogs.length === 0) { %>
+        <p>Még nincsenek blog bejegyzések.</p>
+    <% } else { %>
+        <% blogs.forEach(blog => { %>
+            <div class="blog-post">
+                <h3><%= blog.title %></h3>
+                <p><%= blog.content %></p>
+                <p><small>Szerző: <%= blog.author %></small></p>
+                
+                <% if (user === blog.author) { %>
+                    <form action="/blogs/delete/<%= blog.id %>" method="POST" style="display: inline;">
+                        <button type="submit" class="delete-btn">Törlés</button>
+                    </form>
+                <% } %>
+            </div>
+        <% }); %>
+    <% } %>
+    <!-- Tartalom vége -->
+
+    <%- include('partials/footer'); %>
+</body>
+</html>
